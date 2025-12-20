@@ -1,0 +1,28 @@
+{
+  "watch": [
+    "server.js",
+    "server/**/*.js",
+    "inference_service/**/*.js",
+    "db.js"
+  ],
+  "ignore": [
+    "uploads/**/*",
+    "node_modules/**/*",
+    "*.log",
+    "*.pth",
+    "*.json",
+    "*.pyc",
+    "__pycache__/**/*",
+    "result_*.json",
+    "gradcam_*.png",
+    "*.mp4",
+    "*.avi",
+    "*.jpg",
+    "*.jpeg",
+    "*.png"
+  ],
+  "ext": "js,json",
+  "delay": 1000,
+  "verbose": true
+}
+

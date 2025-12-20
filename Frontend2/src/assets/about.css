@@ -1,0 +1,285 @@
+/* Make the background black for the entire page */
+.about-page-clean {
+  background-color: #000000; /* Set the entire page background to black */
+  color: white;
+  font-family: 'Orbitron', sans-serif;
+  padding: 120px 8vw; /* Existing padding on the top and sides */
+  padding-left: 12vw; /* Add more left padding to push content right */
+  display: flex;
+  flex-direction: column; /* Stack sections vertically */
+  align-items: center; /* Center content horizontally */
+  width: 100%;
+}
+
+/* SECTION STRUCTURE */
+.about-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 80px;
+  margin-bottom: 160px;
+  flex-wrap: wrap;
+  width: 100%;
+  max-width: 1200px; /* Optional: limit the width of the section */
+  transition: all 0.3s ease; /* Smooth transition for the section */
+}
+
+/* For all sections: side-by-side layout (video + content) */
+.about-section .video-container,
+.about-section .text-container {
+  flex: 1; /* This ensures both take up equal width */
+  min-width: 280px; /* Ensure a minimum width */
+  max-width: 600px; /* Optional: Limit the width */
+}
+
+/* MISSION SECTION */
+.mission-section .video-container {
+  order: 1; /* Video stays first in the mission section */
+}
+
+.mission-section .text-container {
+  order: 2; /* Content stays second in the mission section */
+}
+
+/* FOUNDING STORY SECTION */
+.founding-story-section .video-container {
+  order: 2; /* Video will be second in the founding story */
+}
+
+.founding-story-section .text-container {
+  order: 1; /* Content will be first in the founding story */
+}
+
+/* VIDEO BLOCK */
+.video-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: slideFromTop 1s ease-out; /* Animation for video sliding from above */
+}
+
+/* Keyframes for video sliding from above */
+@keyframes slideFromTop {
+  from {
+    transform: translateY(-100px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* VIDEO STYLE */
+.about-video {
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  box-shadow: 0 0 25px #00eaff55;
+  object-fit: cover;
+  transition: transform 0.3s ease-in-out; /* Smooth scaling effect */
+}
+
+.about-video:hover {
+  transform: scale(1.05); /* Slight zoom effect when hovering over the video */
+}
+
+/* TEXT BLOCK */
+.text-container {
+  display: flex;
+  flex-direction: column; /* Stack text vertically */
+  justify-content: center;
+  animation: bounceFromRight 1s ease-out; /* Animation for content bouncing from right */
+}
+
+/* Keyframes for content bouncing from the right */
+@keyframes bounceFromRight {
+  from {
+    transform: translateX(100px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.text-container h2 {
+  font-size: 2.5rem;
+  color: white; /* Make all headings white */
+  text-shadow: 0 0 10px #00eaff;
+  margin: 0; /* Remove bottom margin to eliminate extra space between heading and content */
+  text-align: center;
+}
+
+/* Paragraph under heading */
+.text-container p {
+  font-size: 1.5rem;
+  line-height: 1.7;
+  color: #ccc;
+  margin-top: 10px; /* Ensure there's space between the heading and the paragraph */
+  transition: all 0.3s ease; /* Smooth transition for paragraph */
+}
+
+/* OUR VALUES - Specific Heading Adjustment */
+.our-values-heading {
+  font-size: 2.5rem; /* Make the "Our Values" heading bigger */
+  transform: translateX(170%); /* Move the "Our Values" heading 40% to the right */
+  text-align: center;
+  color: white; /* Make the "Our Values" heading white */
+}
+
+/* OUR VALUES - Box Styling */
+.values-block {
+  display: flex; /* Use flexbox for one-line layout */
+  gap: 60px; /* Increased gap for more spacing between the boxes */
+  justify-content: center; /* Center the boxes horizontally */
+  width: 135%;
+  max-width: 1200px; /* Optional: Limit the maximum width of the values section */
+  padding: 0 20px; /* Add some horizontal padding */
+  margin: 0 auto; /* Ensure the block is centered within its container */
+  transform: translateX(-2%); /* Move the entire block of value boxes 1% to the left */
+}
+
+.value-box {
+  background-color: #f4f4f4; /* Light gray background for the boxes */
+  color: #333333; /* Dark text for contrast */
+  padding: 25px;
+  height: 220px; /* Increased height for more space inside the box */
+  width: 350px; /* Increased width of the box */
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(0, 234, 255, 0.5); /* Light blue glow effect */
+  display: flex;
+  flex-direction: column; /* Align title and content vertically */
+  justify-content: space-between;
+  text-align: center;
+  font-size: 1.1rem;
+  transition: transform 0.3s ease-in-out, background-color 0.3s ease-in-out; /* Smooth transition for hover effect */
+}
+
+.value-box:hover {
+  background-color: #00eaff; /* Change background color to light blue on hover */
+  color: #ffffff; /* Change text color to white on hover */
+  transform: translateY(-5px); /* Slightly lift the box on hover */
+  cursor: pointer;
+}
+
+.value-box span {
+  font-weight: bold;
+  margin-bottom: 12px; /* Added some space between title and content */
+}
+
+.value-box p {
+  font-size: 1rem;
+  color: #555555; /* Darker text for better readability */
+  margin-top: 12px; /* Add some margin for the paragraph */
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .about-section {
+    flex-direction: column; /* Stack sections vertically on small screens */
+    align-items: center; /* Center the content on small screens */
+  }
+
+  .video-container, .text-container {
+    max-width: 100%; /* Ensure they fill available space */
+  }
+
+  .values-block {
+    flex-direction: column; /* Stack boxes vertically on smaller screens */
+    align-items: center; /* Center the boxes */
+  }
+
+  .value-box {
+    width: 100%; /* Ensure boxes fill available space on smaller screens */
+    height: auto; /* Allow boxes to adjust height on mobile */
+    margin-bottom: 20px; /* Add some spacing between stacked boxes */
+  }
+
+  .about-video {
+    max-width: 100%;
+    height: auto; /* Make the video responsive */
+  }
+}
+
+/* INTRODUCING OUR MODEL - New Section Styling (same layout as Our Mission) */
+.model-intro-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 80px;
+  margin-bottom: 160px;
+  flex-wrap: wrap;
+  width: 100%;
+  max-width: 1200px;
+}
+
+.model-intro-section .video-container {
+  flex: 1;
+  min-width: 280px;
+  max-width: 400px; /* Make the container smaller */
+  animation: slideFromTop 1s ease-out; /* Animation for image sliding from above */
+  border-radius: 16px; /* Rounded corners for the container */
+  box-shadow: 0 0 10px rgba(0, 234, 255, 0.3); /* Subtle glow effect around the container */
+  padding: 10px; /* Padding inside the container */
+}
+
+.model-intro-section .text-container {
+  flex: 1;
+  max-width: 500px;
+  min-width: 280px;
+  animation: bounceFromRight 1s ease-out; /* Animation for content bouncing from right */
+}
+
+.model-intro-section .about-image {
+  width: 100%; /* Make the image fill its container */
+  height: auto;
+  border-radius: 16px;
+  object-fit: cover;
+  transition: transform 0.3s ease-in-out; /* Smooth scaling effect */
+}
+
+.model-intro-section .about-image:hover {
+  transform: scale(1.05); /* Slight zoom effect when hovering over the image */
+}
+
+/* Keyframes for image sliding from above */
+@keyframes slideFromTop {
+  from {
+    transform: translateY(-100px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Keyframes for content bouncing from the right */
+@keyframes bounceFromRight {
+  from {
+    transform: translateX(100px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.model-intro-section h2 {
+  font-size: 2.5rem;
+  color: white;
+  text-shadow: 0 0 10px #00eaff;
+  margin: 0; /* Remove bottom margin to eliminate extra space between heading and content */
+  text-align: center;
+}
+
+.model-intro-section p {
+  font-size: 1.5rem;
+  line-height: 1.7;
+  color: #ccc;
+  margin-top: 10px;
+  text-align: center;
+}

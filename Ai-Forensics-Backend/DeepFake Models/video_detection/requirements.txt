@@ -1,0 +1,12 @@
+torch>=2.0
+torchvision
+timm
+facenet-pytorch
+opencv-python
+numpy
+pandas
+scikit-learn
+albumentations
+tqdm
+tensorboard
+retina-face 

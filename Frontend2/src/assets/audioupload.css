@@ -1,0 +1,140 @@
+/* Container for the entire audio upload UI */
+.audio-upload-container {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto; /* Center the container horizontally */
+    background-color: transparent; /* Outer glowy container */
+    border-radius: 12px;
+    padding: 30px;
+    color: white;
+    text-align: center;
+    box-shadow: 0 0 30px rgba(28, 57, 187, 0.8); /* Glowing effect */
+    display: flex;
+    flex-direction: column; /* Stack items vertically */
+    align-items: center; /* Center content horizontally */
+    justify-content: center; /* Center content vertically */
+    height: 80vh; /* Take 80% of the viewport height */
+    position: absolute;
+    top: 10%; /* Move container 10% from the top */
+    left: 40%; /* Move container 20% from the left */
+    transform: translate(0%, 0%); /* Adjust positioning */
+    overflow: hidden; /* Prevent overflow */
+  }
+  
+  /* Inner Upload Area */
+  .upload-area {
+    border: 2px dashed #1c39bb; /* Blue dashed border */
+    padding: 40px;
+    border-radius: 10px;
+    background-color: #000; /* Black background for upload area */
+    color: white;
+    margin-bottom: 20px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Center content inside the upload area */
+    justify-content: center;
+    width: 100%;
+    max-width: 500px; /* Limit the width of the upload area */
+    height: 250px; /* Fixed height to prevent overflow */
+    overflow: hidden; /* Prevent overflow inside the upload area */
+  }
+  
+  /* File Icon inside the upload area */
+  .upload-area .audio-icon {
+    margin-bottom: 20px;
+  }
+  
+  .upload-area img {
+    width: 50px;
+    height: 50px;
+    filter: invert(1); /* Make the icon white */
+  }
+  
+  /* Choose File Button */
+  .choose-file-btn {
+    background-color: #1c39bb;
+    padding: 12px 24px;
+    border: none;
+    color: white;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    display: inline-block;
+    margin-bottom: 10px;
+  }
+  
+  .choose-file-btn:hover {
+    background-color: white;
+    color: #1c39bb;
+  }
+  
+  /* File input (hidden) */
+  .file-input {
+    display: none;
+  }
+  
+  /* File name text */
+  .file-name {
+    color: #ccc;
+    font-size: 14px;
+    margin-top: 10px;
+    font-style: italic;
+  }
+  
+  /* Audio Info */
+  .audio-info {
+    margin-top: 20px;
+  }
+  
+  /* Buttons Container */
+  .buttons-container {
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between; /* Spread buttons apart */
+    gap: 20px; /* Space between buttons */
+    width: 100%;
+    max-width: 500px; /* Limit the width */
+  }
+  
+  .upload-btn, .generate-report-btn {
+    background-color: #1c39bb;
+    padding: 12px 24px;
+    border: none;
+    color: white;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    flex: 1;
+  }
+  
+  .upload-btn:hover, .generate-report-btn:hover {
+    background-color: white;
+    color: #1c39bb;
+  }
+  
+  /* Progress Bar */
+  .upload-progress {
+    margin-top: 20px;
+  }
+  
+  progress {
+    width: 100%;
+    height: 15px;
+    border-radius: 8px;
+    border: none;
+    background: #444;
+  }
+  
+  progress::-webkit-progress-bar {
+    background-color: #444;
+    border-radius: 8px;
+  }
+  
+  progress::-webkit-progress-value {
+    background-color: #1c39bb;
+    border-radius: 8px;
+  }
+  

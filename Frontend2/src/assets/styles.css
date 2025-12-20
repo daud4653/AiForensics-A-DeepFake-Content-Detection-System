@@ -1,0 +1,310 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+
+/* === RESET & BODY === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  overflow-x: hidden; /* Keep horizontal scroll disabled */
+  overflow-y: auto;  
+  font-family: 'Orbitron', sans-serif;
+}
+
+/* === HEADER === */
+.top-header {
+  width: 100%;
+  height: 70px; /* reduced from 90px */
+  background-color: black;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5vw;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 999;
+  border-bottom: 1px solid rgba(0, 255, 255, 0.15);
+  transition: transform 0.3s ease-in-out, height 0.3s ease;
+  will-change: transform;
+}
+
+.top-header.hide-header {
+  transform: translateY(-100%);
+}
+
+.header-full-logo {
+  height: 55px; /* adjusted for smaller header */
+  object-fit: contain;
+  transition: height 0.3s ease;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.header-right a {
+  color: #d1d1d1;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1rem;
+  transition: color 0.2s ease;
+}
+
+.header-right a:hover {
+  color: #ffffff;
+}
+
+/* === Active Button Style === */
+.header-right a.active {
+  color: #00eaff; /* Highlight color for active button */
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+/* === Sign In Button === */
+.signin-btn {
+  padding: 8px 18px;
+  border-radius: 30px;
+  background: transparent;
+  border: 1px solid #00ffff;
+  color: #00ffff;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Orbitron', sans-serif;
+}
+
+.signin-btn:hover {
+  background-color: #00ffff;
+  color: black;
+  box-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff;
+}
+
+/* === VIDEO BACKGROUND (limited) === */
+.video-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.video-background video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  top: 0;
+  left: -0%;
+}
+
+
+
+/* === MAIN CONTENT === */
+.main-content {
+  position: relative;
+  top: 10%;
+  right: 8vw;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  width: 100%;
+  z-index: 1;
+  padding: 20px 10vw 40px;
+}
+
+/* === FORM STYLES === */
+.auth-section {
+  padding: 0 30px;
+  width: 360px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: bootUp 1.2s ease forwards;
+  z-index: 1;
+  position: relative;
+  margin-left: auto;
+  margin-right: -50vw; 
+}
+
+
+.neon-text {
+  font-size: 3rem;
+  color: #00eaff;
+  text-shadow: 0 0 5px #00eaff, 0 0 10px #00eaff;
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+.input-container {
+  display: flex;
+  align-items: center;
+  background: transparent;
+  padding: 12px;
+  margin: 12px 0;
+  border-bottom: 1px solid #00eaff;
+  transition: border-color 0.3s ease;
+  width: 100%;
+}
+
+.input-container svg {
+  color: white;
+  margin-right: 10px;
+  font-size: 1.1rem;
+}
+
+.input-container input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: white;
+  font-size: 1rem;
+  padding: 5px 10px;
+}
+
+.input-container input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.input-container:focus-within {
+  border-color: #ffffff;
+}
+
+.neon-button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 20px;
+  background: #00eaff;
+  color: black;
+  font-weight: bold;
+  font-size: 1rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s ease;
+  animation: pulseGlow 2.5s infinite ease-in-out;
+}
+
+.neon-button:hover {
+  background: white;
+  color: #00eaff;
+  box-shadow: 0 0 8px #00eaff, 0 0 16px #00eaff;
+}
+
+.options {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 14px;
+  width: 100%;
+  gap: 10px;
+}
+
+.options a {
+  color: #00eaff;
+  font-size: 0.9rem;
+  text-decoration: none;
+  flex: 1;
+  transition: 0.2s ease;
+}
+
+.options a:first-child {
+  text-align: left;
+}
+
+.options a:last-child {
+  text-align: right;
+}
+
+.options a:hover {
+  text-decoration: underline;
+  color: #00ffff;
+}
+
+/* === Divider === */
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 24px 0;
+  width: 100%;
+}
+
+.divider-line {
+  flex: 1;
+  height: 1px;
+  background-color: #00eaff;
+}
+
+.divider-text {
+  margin: 0 12px;
+  color: #00eaff;
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+/* === Google Button === */
+.google-btn {
+  width: 100%;
+  padding: 12px;
+  background: white;
+  color: black;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  font-family: 'Orbitron', sans-serif;
+  transition: 0.3s ease;
+  box-shadow: 0 0 10px white;
+}
+
+.google-btn:hover {
+  box-shadow: 0 0 15px white, 0 0 30px white;
+  transform: scale(1.02);
+}
+
+.google-icon {
+  margin-right: 10px;
+  font-size: 1.2rem;
+  color: #db4437;
+}
+
+/* === Animations === */
+@keyframes bootUp {
+  0% {
+    opacity: 0;
+    transform: translateY(50px) scale(0.95);
+  }
+  50% {
+    opacity: 0.5;
+    transform: translateY(10px) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 10px #00eaff, 0 0 20px #00eaff;
+  }
+  50% {
+    box-shadow: 0 0 20px #00eaff, 0 0 40px #00eaff;
+  }
+}

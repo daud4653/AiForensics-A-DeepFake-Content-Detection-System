@@ -1,0 +1,223 @@
+/* Ensure the HTML and Body elements have a black background */
+html, body {
+    height: 100%;  /* Ensure the height is 100% for full-page coverage */
+    margin: 0; /* Remove any default margin */
+    background-color: #000000; /* Set the page background to black */
+    overflow-x: hidden; /* Prevent horizontal overflow */
+    color: white; /* Ensure the text color is white */
+}
+
+/* Body Styling */
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;  /* Keep content aligned to the top */
+    min-height: 100vh; /* Ensure the black background covers the full height of the page */
+    font-family: 'Orbitron', sans-serif; /* Font-family for the page */
+}
+
+/* Main content container */
+.main-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    position: relative;
+    z-index: 2;  /* Ensure the content is above the background */
+}
+
+/* Features Page Styling */
+.features-page-clean {
+    background-color: #000000; /* Ensure the entire page background is black */
+    color: white;
+    font-family: 'Orbitron', sans-serif;
+    padding: 60px 8vw; /* Reduced padding for better spacing */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 100vh; /* Ensure the black background covers the full height of the page */
+    padding-left: 20%; /* Move the content 20% to the right */
+    padding-right: 20%; /* Optional: Add similar padding on the right if needed */
+}
+
+/* Intro Section */
+.intro-section {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px; /* Space between image and text */
+    margin-bottom: 90px; /* Increase gap between image and text by 60% */
+    width: 100%;
+    max-width: 1200px;
+    align-items: center;
+}
+
+/* Intro Card */
+.intro-card {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    width: 100%;
+    max-width: 1200px;
+}
+
+.intro-text {
+    flex: 1;
+    text-align: left;
+}
+
+.intro-text h1 {
+    font-size: 2.5rem;
+    color: white;
+    text-shadow: 0 0 15px #00eaff, 0 0 25px #00eaff;
+    word-wrap: break-word; /* Ensure heading wraps properly on small screens */
+    max-width: 100%; /* Prevent overflow */
+}
+
+.intro-text p {
+    font-size: 1.5rem;
+    color: #ccc;
+    margin-top: 10px;
+}
+
+.intro-image {
+    margin-bottom: 20px; /* Adds space between image and text content */
+    transform: translateX(40%); /* Move the image 40% to the right */
+}
+
+.intro-image img {
+    max-width: 400px; /* Increased image size */
+    width: 100%; /* Make it responsive */
+    border-radius: 16px;
+    box-shadow: 0 0 20px rgba(0, 234, 255, 0.5);
+    object-fit: cover;
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out; /* Add transition for hover effect */
+}
+
+.intro-image img:hover {
+    transform: scale(1.05); /* Slight zoom effect */
+    box-shadow: 0 0 30px rgba(0, 234, 255, 0.7); /* Stronger glow on hover */
+}
+
+/* Our Features Section */
+.features-heading {
+    text-align: center;
+    margin-bottom: 60px; /* Space between heading and feature cards */
+    transform: translateX(30%); /* Move heading 30% to the right */
+}
+
+.features-heading h2 {
+    font-size: 2.5rem;
+    color: white;
+    text-shadow: 0 0 15px #00eaff, 0 0 25px #00eaff;
+}
+
+/* Features Cards Section */
+.features-section {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 cards per row */
+    gap: 15% 70px; /* Horizontal gap between cards is 10% and vertical gap between rows is 20px */
+    width: 100%;
+    max-width: 1200px;
+    transform: translateX(13%); /* Move cards 30% to the right */
+}
+
+/* Ensure cards remain aligned and spaced */
+.feature-card {
+    position: relative;
+    height: 400px;
+    background-color: #222222;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 0 30px rgba(0, 234, 255, 0.2);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 20px;
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    cursor: pointer;
+    align-items: center; /* Center content horizontally */
+    justify-content: space-between; /* Space between Lottie container and card content */
+}
+
+.feature-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 35px rgba(0, 234, 255, 0.5);
+}
+
+.feature-card-content {
+    background: rgba(0, 0, 0, 0.7); /* Semi-transparent background for text */
+    color: white;
+    padding: 20px;
+    text-align: center;
+    border-radius: 0 0 16px 16px;
+}
+
+.feature-card-content h3 {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.feature-card-content p {
+    font-size: 1.2rem;
+}
+
+/* Lottie Container with Glowy Circle */
+.lottie-container {
+    background-color: #ffffff; /* Dark background for the circle */
+    border-radius: 50%; /* Circle shape */
+    padding: 10px; /* Ensure there is no extra padding inside the circle */
+    box-shadow: 0 0 20px rgba(0, 234, 255, 0.5); /* Glowing effect */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+    width: 80px; /* Circle width */
+    height: 80px; /* Circle height */
+    overflow: hidden; /* Ensure Lottie animation fits */
+    position: relative; /* Ensure it's centered */
+}
+
+/* Lottie Container for Chatbot */
+.lottie-container-chatbot {
+    background-color: #ffffff; /* Dark background for the circle */
+    border-radius: 50%; /* Circle shape */
+    padding: 10px; /* Ensure there is no extra padding inside the circle */
+    box-shadow: 0 0 20px rgba(0, 234, 255, 0.5); /* Glowing effect */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+    width: 80px; /* Circle width */
+    height: 80px; /* Circle height */
+    overflow: hidden; /* Ensure Lottie animation fits */
+    position: relative; /* Ensure it's centered */
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .features-section {
+        grid-template-columns: 1fr; /* 1 card per row for smaller screens */
+        gap: 10% 20px; /* Keep the same gap for small screens */
+    }
+
+    .feature-card {
+        width: 100%; /* Adjust card size for small screens */
+        margin-bottom: 20px;
+    }
+
+    .intro-text h1 {
+        font-size: 2rem;
+    }
+
+    .intro-text p {
+        font-size: 1.2rem;
+    }
+
+    .intro-image {
+        transform: translateX(0); /* Reset the transform on small screens */
+    }
+}

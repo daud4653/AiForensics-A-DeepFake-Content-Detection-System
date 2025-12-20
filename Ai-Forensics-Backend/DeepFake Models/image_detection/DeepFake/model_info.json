@@ -1,0 +1,20 @@
+{
+  "architecture": "CustomDeepFakeDetector",
+  "total_parameters": 35818986,
+  "trainable_parameters": 35799896,
+  "best_val_accuracy": 99.05,
+  "model_size_mb": 136.63858795166016,
+  "features": [
+    "Multi-scale feature extraction",
+    "Channel Attention (CBAM)",
+    "Spatial Attention (CBAM)",
+    "Residual connections",
+    "Depthwise separable convolutions",
+    "Advanced data augmentation",
+    "Gradient clipping",
+    "Learning rate scheduling",
+    "Mixed precision training (AMP)",
+    "GPU acceleration",
+    "Multi-GPU support (DataParallel)"
+  ]
+}

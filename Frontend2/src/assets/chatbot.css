@@ -1,0 +1,127 @@
+/* Center the entire chatbot container in the middle of the screen */
+.cb-chat-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center; /* Center the content horizontally */
+  position: fixed; /* Fixed position to stay in place when scrolling */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); /* Center the container exactly */
+  background: rgba(255, 255, 255, 0.1); /* Glowy effect */
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 0 30px rgba(28, 57, 187, 0.8); /* Glowing effect */
+  max-width: 600px; /* Decreased size */
+  width: 90%; /* Make the container width responsive */
+  z-index: 1000; /* Ensure it’s on top of other content */
+  overflow: hidden; /* Prevent container overflow */
+}
+
+/* Styling for the robot icon */
+.cb-robot-icon img {
+  width: 100px;
+  height: 100px;
+  animation: floatBot 3s ease-in-out infinite;
+}
+
+@keyframes floatBot {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* Chatbox layout */
+.cb-chat-box {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  max-width: 600px;
+  width: 100%;
+  height: 100%;
+}
+
+/* Black chat window (no transparency) */
+.cb-chat-window {
+  height: 350px;
+  overflow-y: scroll; /* Make chat window scrollable */
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 15px;
+  background: #000000; /* Solid black background */
+  border-radius: 10px;
+  margin-bottom: 10px;
+  scroll-behavior: smooth;
+}
+
+/* Message styling */
+.cb-message {
+  padding: 12px 16px;
+  border-radius: 12px;
+  max-width: 70%;
+  font-family: 'Rajdhani', sans-serif;
+}
+
+.cb-message.user {
+  align-self: flex-end;
+  background-color: #1c39bb;
+  color: white;
+}
+
+.cb-message.bot {
+  align-self: flex-start;
+  background-color: rgba(0, 255, 255, 0.08);
+  color: #00ffff;
+}
+
+/* Input area styling */
+.cb-input-area {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.cb-input-area input {
+  flex: 1;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: none;
+  background-color: rgba(255, 255, 255, 0.08);
+  color: white;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1rem;
+}
+
+.cb-input-area button {
+  background: #1c39bb;
+  border: none;
+  padding: 12px 20px;
+  color: white;
+  font-weight: bold;
+  font-size: 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: 'Quantico', sans-serif;
+  transition: background 0.3s ease;
+}
+
+.cb-input-area button:hover {
+  background: white;
+  color: #1c39bb;
+}
+
+/* Custom scrollbar styling */
+.cb-chat-window::-webkit-scrollbar {
+  width: 8px; /* Width of the scrollbar */
+}
+
+.cb-chat-window::-webkit-scrollbar-thumb {
+  background-color: #1c39bb; /* Blue thumb color */
+  border-radius: 10px;
+  border: 2px solid #1c39bb; /* Border around the thumb */
+}
+
+.cb-chat-window::-webkit-scrollbar-track {
+  background: #333333; /* Dark background for the scrollbar track */
+  border-radius: 10px;
+}
